@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جیبینو</title>
+<meta name="claude:search" content="جیبینو، برنامهٔ فارسی مدیریت مالی دانشجویی. هر دانشجو حقوق، خرج روزانه، پس‌انداز و سرمایه‌گذاری خود را به تومان ثبت می‌کند و خلاصهٔ حساب را می‌بیند.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--mute:#6e6e73;--blue:#007aff;--good:#1f8f45;--bad:#d70015;--fill:#7676801f;--glass:#ffffffcc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989f;--blue:#0a84ff;--good:#30d158;--bad:#ff453a;--glass:#1c1c1ecc;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989f;--blue:#0a84ff;--good:#30d158;--bad:#ff453a;--glass:#1c1c1ecc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+main{max-width:34rem;margin:auto;padding:1rem 1rem 6rem}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+h1{font-size:1.9rem;margin:.3rem 0 .8rem}
+.hero{background:linear-gradient(135deg,#0a66d8,#5e3bce);color:#fff;border-radius:1.5rem;padding:1.3rem}
+.hero b{display:block;font-size:2.1rem;font-weight:800}
+nav{position:fixed;z-index:20;bottom:0;inset-inline:0;display:flex;justify-content:center;gap:.2rem;background:var(--glass);backdrop-filter:blur(20px);padding:.5rem .4rem calc(.5rem + env(safe-area-inset-bottom,0px))}
+nav button{background:none;color:var(--mute);padding:.4rem .7rem}
+nav button.on{color:var(--blue);background:var(--fill);font-weight:600}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:.8rem;background:var(--fill);padding:.6rem .8rem;min-width:0}
+select option{background:var(--card)}
+button{cursor:pointer;color:var(--blue)}
+.go{background:var(--blue);color:#fff;font-weight:600}
+form,.box{background:var(--card);border-radius:1.2rem;padding:1rem;margin-bottom:.8rem}
+form{display:grid;gap:.5rem}
+.box{margin-top:.8rem}
+small,.mute{color:var(--mute)}
+.pie{display:block;width:11rem;height:11rem;margin:1rem auto;flex:none;transform:rotate(-90deg)}
+.pie circle{fill:none;stroke-width:6}
+.in .pie circle{animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
+.box>.row:has(button){margin-top:.9rem}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.fade,.fade *{transition:background-color .45s,color .45s!important}
+@keyframes draw{from{stroke-dasharray:0 100}}
+.in>*{animation:up .5s cubic-bezier(.2,.9,.3,1.2) both}
+.in>:nth-child(2){animation-delay:.07s}.in>:nth-child(3){animation-delay:.14s}.in>:nth-child(n+4){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.hero{position:relative;overflow:hidden;box-shadow:0 14px 30px -14px #3b4fd0}
+.hero::after{content:'';position:absolute;width:12rem;height:12rem;border-radius:50%;background:#ffffff26;top:-5rem;inset-inline-end:-3rem;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(2rem,4rem) scale(1.3)}}
+button{transition:transform .15s,background .25s,color .25s}
+button:active{transform:scale(.92)}
+.in .bar i{animation:grow 1s ease-out both}
+@keyframes grow{from{width:0}}
+nav span{display:block;font-size:1.25rem;line-height:1.3}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-inline-end:.4rem}
+.bar{height:.5rem;border-radius:1rem;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good)}
+.bad{color:var(--bad)}.good{color:var(--good)}
+a{color:var(--blue)}
+nav{inset-inline:.8rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));max-width:28rem;margin:0 auto;padding:.35rem;gap:.15rem;border-radius:99rem;background:linear-gradient(160deg,#ffffff40,#ffffff0d 40%,#ffffff1f),color-mix(in srgb,var(--card) 45%,transparent);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid #ffffff30;box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 1px #ffffff1a,0 10px 30px #0005}
+nav button{flex:1;padding:.35rem 0;border-radius:99rem;color:var(--ink);font-size:.8rem;white-space:nowrap}
+nav button.on{background:none;box-shadow:none}
+nav button{position:relative}
+nav::before{content:'';position:absolute;top:.35rem;bottom:.35rem;width:calc((100% - 1.45rem)/6);inset-inline-start:calc(.35rem + var(--i,0) * ((100% - 1.45rem)/6 + .15rem));border-radius:99rem;background:color-mix(in srgb,var(--blue) 18%,transparent);box-shadow:inset 0 1px 1px #ffffff40;transition:inset-inline-start .45s cubic-bezier(.3,1.25,.4,1)}
+main{padding-bottom:7.5rem}
+.locked main,.locked nav{visibility:hidden}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;place-content:center;padding:1.5rem;text-align:center}
+.locked #lock{display:grid}
+#lock form{width:min(20rem,85vw)}
+#lock input{text-align:center;font-size:1.6rem;letter-spacing:.5rem}
+</style>
+</head>
+<body>
+<div id="lock"><form id="lf"><b id="lt">در حال بارگذاری…</b><input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز ۶ رقمی" required><button class="go">ادامه</button><button type="button" id="bio" hidden>ورود با اثر انگشت</button><button type="button" id="forgot" hidden>رمز را فراموش کرده‌ام</button><small id="lm"></small></form></div>
+<main>
+<header><h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:middle;margin-inline-end:.5rem"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a66d8"/><stop offset="1" stop-color="#5e3bce"/></linearGradient></defs><path d="M18 4a18 18 0 1 0 18 18H18Z" fill="url(#g)"/><path d="M23 1a16 16 0 0 1 16 16H23Z" fill="#f2b134"/></svg>جیبینو</h1><button id="theme" aria-label="تغییر حالت روشن و تاریک">◐</button></header>
+<button id="askbio" class="go" hidden>فعال کردن اثر انگشت</button>
+<div class="hero">موجودی قابل خرج<b id="bal">…</b><span id="month"></span></div>
+<nav id="nav"></nav>
+<p id="note" class="mute">در حال بارگذاری…</p>
+<div id="view"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const tabs={home:'خلاصه',inc:'درآمد',exp:'خرج',sav:'پس‌انداز',inv:'سرمایه',debt:'قرض'};
+const cats={inc:['حقوق','کمک‌هزینه','خانواده','سایر'],exp:['غذا','رفت‌وآمد','اجاره','کتاب و درس','تفریح','سایر'],sav:['واریز به پس‌انداز'],inv:['طلا','نقره','دلار','بیت‌کوین']};
+const assets={'طلا':['gold','میلی‌گرم طلای ۱۸ عیار',1000,0,'هر گرم طلای ۱۸'],'نقره':['silver','گرم نقره',1,2,'هر گرم نقره'],'دلار':['usd','دلار',1,2,'هر دلار'],'بیت‌کوین':['btc','بیت‌کوین',1,8,'هر بیت‌کوین']};
+const colors=['#007aff','#ff9500','#34c759','#af52de','#ff2d55','#8e8e93'];
+let ai=null,sources=[],draft='طلا';
+let tab='home',items={},col=null,ready=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fa=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+const num=s=>Number(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,''));
+const day=d=>new Date(d+'T12:00').toLocaleDateString('fa-IR');
+const ym=d=>new Date(d+'T12:00').toLocaleDateString('fa-IR',{year:'numeric',month:'long'});
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const list=t=>Object.entries(items).filter(([,v])=>v.type===t).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+const sum=a=>a.reduce((s,[,v])=>s+v.amount,0);
+function local(){col=null;try{items=JSON.parse(localStorage.getItem('fin')||'{}')}catch(e){items={}}ready=true;$('#note').textContent='اطلاعات فقط در همین مرورگر و دستگاه ذخیره می‌شود.';render()}
+async function save(id,v){
+ try{
+  if(col){const d=col.doc(id);v?await d.set(v):await d.delete()}
+  const next={...items};v?next[id]=v:delete next[id];
+  if(!col)localStorage.setItem('fin',JSON.stringify(next));
+  items=next;render();return true;
+ }catch(e){$('#note').textContent='ذخیره نشد. اتصال یا دسترسی خود را بررسی کنید و دوباره امتحان کنید.';return false}
+}
+const px=c=>items.prices?.[assets[c]?.[0]]||0;
+const value=v=>v.qty&&px(v.cat)?v.qty*px(v.cat):(v.now??v.amount);
+const qty=v=>{const a=assets[v.cat];return (v.qty*a[2]).toLocaleString('fa-IR',{maximumFractionDigits:a[3]})+' '+a[1]};
+function pie(title,data,empty){
+ const e=Object.entries(data).filter(x=>x[1]>0),t=e.reduce((a,x)=>a+x[1],0);
+ if(!t)return `<div class="box"><b>${title}</b><p class="mute">${empty}</p></div>`;
+ let at=0;const g=e.map(([,v],i)=>{const n=v/t*100,o=-at;at+=n;return `<circle cx="21" cy="21" r="15.9155" stroke="${colors[i%6]}" stroke-dasharray="${n} ${100-n}" stroke-dashoffset="${o}"/>`}).join('');
+ return `<div class="box"><b>${title}</b><svg class="pie" viewBox="0 0 42 42" aria-hidden="true">${g}</svg>`+e.map(([n,v],i)=>`<div class="row"><span><i class="dot" style="background:${colors[i%6]}"></i>${esc(n)}</span><small>${Math.round(v/t*100).toLocaleString('fa-IR')}٪ ، ${fa(v)}</small></div>`).join('')+'</div>';
+}
+function priceBox(){
+ const p=items.prices;
+ return `<form id="pf"><b>قیمت‌ها (تومان)</b><small>${p?'آخرین به‌روزرسانی: '+esc(p.at):'هنوز قیمتی ثبت نشده است.'}</small>`+Object.values(assets).map(a=>`<label class="row"><small>${a[4]}</small><input name="${a[0]}" inputmode="numeric" value="${Number(p?.[a[0]])||''}"></label>`).join('')+`<button>ذخیرهٔ قیمت دستی</button>${ai?'<button type="button" class="go" id="fetch">دریافت قیمت روز از وب</button>':''}${sources.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.split('/')[2])}</a>`).join('')}</form>`;
+}
+let shown=0,raf=0;
+function count(to){
+ cancelAnimationFrame(raf);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){shown=to;$('#bal').textContent=fa(to);return}
+ const from=shown,t0=performance.now();
+ const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700));shown=from+(to-from)*(1-(1-k)**3);$('#bal').textContent=fa(shown);if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+function due(d,k){const x=new Date(d+'T12:00'),n=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+k);x.setDate(Math.min(n,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x}
+function debtView(){
+ const all=list('debt'),left=v=>(v.n-v.paid)*v.amount,total=f=>all.filter(([,v])=>f(v.cat)).reduce((s,[,v])=>s+left(v),0);
+ return `<div class="box"><div class="row"><span>باید بپردازم</span><b class="bad">${fa(total(c=>c!=='طلب'))}</b></div><div class="row"><span>طلب دارم</span><b class="good">${fa(total(c=>c==='طلب'))}</b></div></div>
+ <form id="df"><select name="cat"><option>قسط</option><option>بدهی</option><option>طلب</option></select><input name="title" placeholder="عنوان یا نام شخص" maxlength="80" required><input name="amount" inputmode="numeric" placeholder="مبلغ (برای قسط: مبلغ هر قسط)" required><input name="n" inputmode="numeric" placeholder="تعداد اقساط (فقط برای قسط)"><label class="row"><small>سررسید (برای قسط: اولین قسط)</small><input name="date" type="date" value="${today()}" required></label><button class="go">ثبت</button></form>`+(all.map(([id,v])=>{const done=v.paid>=v.n,next=due(v.date,v.paid),late=!done&&next<due(today(),0);return `<div class="box"><div class="row"><b>${esc(v.cat)}: ${esc(v.title)}</b><b>${fa(v.amount)}</b></div><small class="${late?'bad':''}">${done?'✅ تسویه شد':(late?'عقب‌افتاده: ':'سررسید: ')+next.toLocaleDateString('fa-IR')}</small>${v.n>1?`<div class="row"><small>${v.paid.toLocaleString('fa-IR')} از ${v.n.toLocaleString('fa-IR')} قسط</small></div><div class="bar"><i style="width:${v.paid/v.n*100}%"></i></div>`:''}<div class="row">${done?'<span></span>':`<button data-pay="${esc(id)}">${v.cat==='طلب'?'دریافت شد':'پرداخت شد'}</button>`}<button data-del="${esc(id)}">حذف</button></div></div>`}).join('')||'<p class="mute">هنوز قسط، بدهی یا طلبی ثبت نشده است.</p>');
+}
+async function pay(b){
+ const id=b.dataset.pay,v=items[id];if(!v||v.paid>=v.n)return;b.disabled=true;
+ const got=v.cat==='طلب';
+ const ok=await save('p'+id+'_'+v.paid,{type:got?'inc':'exp',amount:v.amount,cat:got?'دریافت طلب':'پرداخت '+v.cat,title:v.title,date:today()})&&await save(id,{...v,paid:v.paid+1});
+ if(!ok)b.disabled=false;
+}
+let lastTab=null,inTimer=0;
+const MONEY='input[inputmode=numeric]:not([name=n]):not([name=pin])';
+function fmt(el){
+ const digits=/[0-9۰-۹٠-٩]/g,before=(el.value.slice(0,el.selectionStart).match(digits)||[]).length;
+ const raw=(el.value.split(/[.٫]/)[0].match(digits)||[]).join('');
+ el.value=raw?num(raw).toLocaleString('fa-IR'):'';
+ if(el===document.activeElement){let i=0,c=0;while(i<el.value.length&&c<before){if(el.value[i].match(digits))c++;i++}el.setSelectionRange(i,i)}
+}
+document.addEventListener('input',e=>{if(e.target.matches(MONEY))fmt(e.target)});
+function toggleTheme(b){
+ const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const flip=()=>{r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return flip();
+ r.classList.add('fade');void r.offsetWidth;flip();setTimeout(()=>r.classList.remove('fade'),500);
+}
+let editing=null,dl=null;
+const note=t=>$('#note').textContent=t;
+function extras(h){
+ if(tab==='home'){
+  const lim=items.budget?.amount||0,m=ym(today()),spent=sum(list('exp').filter(([,v])=>ym(v.date)===m));
+  const box=`<form id="bf"><b>بودجهٔ خرج ماهانه</b>${lim?`<div class="bar"><i style="width:${Math.min(100,spent/lim*100)}%;${spent>lim*.8?'background:var(--bad)':''}"></i></div><small class="${spent>lim?'bad':''}">${spent>lim?'از بودجه گذشتید: '+fa(spent-lim):'باقی‌مانده: '+fa(lim-spent)}</small>`:''}<input name="budget" inputmode="numeric" placeholder="سقف خرج ماه" required><button>ثبت بودجه</button></form>`;
+  return box+h+`<div class="box"><b>داده‌های من</b><div class="row">${dl?'<button data-exp="json">پشتیبان‌گیری</button>':''}<button data-wipe>پاک کردن همه</button></div><label class="row"><small>بازیابی از فایل پشتیبان</small><input type="file" id="imp" accept=".json,application/json"></label></div>`;
+ }
+ if(['inc','exp','sav'].includes(tab))return h.replace('</form><div class="box"><div class="row"><span>','</form><input id="q" placeholder="جستجو در فهرست" style="width:100%;margin-bottom:.4rem"><div class="box"><div class="row"><span>');
+ return h;
+}
+function decorate(){
+ editing=null;
+ if(!['inc','exp','sav'].includes(tab))return;
+ document.querySelectorAll('#view [data-del]').forEach(d=>d.insertAdjacentHTML('beforebegin',`<button data-edit="${esc(d.dataset.del)}">ویرایش</button>`));
+}
+function startEdit(id){
+ const v=items[id],f=$('#add');if(!v||!f)return;editing=id;
+ if(![...f.cat.options].some(o=>o.value===v.cat))f.cat.add(new Option(v.cat));
+ f.cat.value=v.cat;f.title.value=v.title||'';f.date.value=v.date;f.amount.value=v.amount;fmt(f.amount);
+ f.querySelector('button').textContent='ذخیرهٔ تغییرات';f.scrollIntoView({behavior:'smooth'});
+}
+async function exportData(){
+ const {lock,...rest}=items;
+ try{await dl.save({filename:'jibino-'+today()+'.json',data:JSON.stringify(rest)})}catch(e){note('فایل ذخیره نشد.')}
+}
+function valid(id,v){
+ if(!/^[\w-]+$/.test(id)||!v||typeof v!=='object')return false;
+ if(v.type==='prices')return true;
+ const ok=x=>Number.isFinite(x)&&x>=0;
+ if(!ok(v.amount)||typeof v.date!=='string'||isNaN(new Date(v.date+'T12:00')))return false;
+ if(v.type==='debt')return ok(v.n)&&ok(v.paid)&&v.n>0;
+ return ['inc','exp','sav','inv','goal','budget'].includes(v.type)&&['qty','now'].every(k=>v[k]===undefined||ok(v[k]));
+}
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='imp'||!ready)return;
+ try{
+  const all=Object.entries(JSON.parse(await e.target.files[0].text())).filter(([id,v])=>valid(id,v));
+  if(!all.length)throw 0;
+  for(const [id,v] of all)if(!await save(id,v))return;
+  note(all.length.toLocaleString('fa-IR')+' مورد بازیابی شد.');
+ }catch(x){note('این فایل پشتیبان معتبر نیست.')}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='q')return;
+ document.querySelectorAll('#view>.box').forEach(b=>{if(b.querySelector('[data-del]'))b.hidden=!b.textContent.includes(e.target.value.trim())});
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!ready)return;
+ if(b.dataset.edit)startEdit(b.dataset.edit);
+ if(b.dataset.exp)exportData();
+ if(b.hasAttribute('data-wipe')){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='همه پاک شود؟';b.classList.add('bad');return}
+  b.disabled=true;for(const id of Object.keys(items))if(!await save(id,null))break;
+ }
+});
+if(!window.claude)dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));l.download=filename;document.body.append(l);l.click();l.remove()}};
+window.claude?.use('downloads').then(x=>{dl=x;if(x)render()}).catch(()=>{});
+let first='',fails=0,until=0,away=0;
+const enc=a=>btoa(String.fromCharCode(...new Uint8Array(a))),dec=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const msg=t=>$('#lm').textContent=t;
+const bioKey=()=>{try{return localStorage.getItem('bio')}catch(e){return null}};
+async function hash(pin,salt){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+ return enc(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:dec(salt),iterations:150000},k,256));
+}
+function lockText(){
+ const has=!!items.lock;
+ $('#lt').textContent=has?'رمز ۶ رقمی را وارد کنید':first?'رمز را دوباره وارد کنید':'یک رمز ۶ رقمی بسازید';
+ $('#bio').hidden=!(has&&bioKey());$('#forgot').hidden=!has;
+}
+function unlock(){document.documentElement.classList.remove('locked');$('#lf').pin.value='';msg('');fails=0}
+async function offerBio(){
+ if(!window.PublicKeyCredential||bioKey()||!confirmBio)return;
+ try{
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'جیبینو'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'student',displayName:'دانشجو'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});
+  localStorage.setItem('bio',enc(c.rawId));note('اثر انگشت فعال شد.');
+ }catch(e){note('اثر انگشت در این محیط فعال نشد؛ با رمز وارد شوید.')}
+}
+let confirmBio=false;
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='lf')return;e.preventDefault();if(!ready)return;
+ const pin=e.target.pin.value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ e.target.pin.value='';
+ if(!/^\d{6}$/.test(pin))return msg('رمز باید ۶ رقم باشد.');
+ if(Date.now()<until)return msg('چند ثانیه صبر کنید.');
+ try{
+  if(items.lock){
+   if(await hash(pin,items.lock.salt)===items.lock.hash)return unlock();
+   if(++fails>=5){fails=0;until=Date.now()+30000;return msg('۳۰ ثانیه صبر کنید.')}
+   return msg('رمز اشتباه است.');
+  }
+  if(!first){first=pin;msg('');return lockText()}
+  if(pin!==first){first='';lockText();return msg('دو رمز یکسان نبودند. دوباره بسازید.')}
+  const salt=enc(crypto.getRandomValues(new Uint8Array(16)));
+  if(!await save('lock',{type:'lock',salt,hash:await hash(pin,salt)}))return msg('رمز ذخیره نشد.');
+  first='';try{localStorage.removeItem('bio')}catch(x){}
+  unlock();
+  if(window.PublicKeyCredential)$('#askbio').hidden=false;
+ }catch(x){msg('ساخت رمز در این مرورگر ممکن نشد.')}
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='askbio'){confirmBio=true;b.hidden=true;offerBio()}
+ if(b.id==='bio'){
+  try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:dec(bioKey())}],userVerification:'required'}});unlock()}
+  catch(x){msg('اثر انگشت تأیید نشد؛ رمز را وارد کنید.')}
+ }
+ if(b.id==='forgot'){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='همهٔ داده‌ها پاک شود؟';b.classList.add('bad');return}
+  for(const id of Object.keys(items))if(!await save(id,null))return msg('پاک کردن کامل نشد.');
+  b.textContent='رمز را فراموش کرده‌ام';delete b.dataset.sure;b.classList.remove('bad');lockText();
+ }
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)away=Date.now();
+ else if(away&&Date.now()-away>60000&&items.lock){document.documentElement.classList.add('locked');lockText()}
+});
+function render(){
+
+ if(!ready)return;
+ lockText();
+ const inc=list('inc'),exp=list('exp'),sav=list('sav'),inv=list('inv');
+ const bal=sum(inc)-sum(exp)-sum(sav)-sum(inv);
+ count(bal);
+ const m=ym(today()),inM=a=>sum(a.filter(([,v])=>ym(v.date)===m));
+ $('#month').textContent=`${m}: درآمد ${fa(inM(inc))}، خرج ${fa(inM(exp))}`;
+ $('#nav').style.setProperty('--i',Object.keys(tabs).indexOf(tab));
+ $('#nav').innerHTML=Object.entries(tabs).map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}"><span>${{home:'📊',inc:'💰',exp:'🛒',sav:'🐷',inv:'📈',debt:'🤝'}[k]}</span>${n}</button>`).join('');
+ const goal=items.goal?.amount||0,pct=goal?Math.min(100,sum(sav)/goal*100):0;
+ const worth=inv.reduce((s,[,v])=>s+value(v),0),gain=worth-sum(inv);
+ const gbox=`<div class="box">پس‌انداز: <b>${fa(sum(sav))}</b>${goal?` از هدف ${fa(goal)}<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div>`;
+ const ibox=`<div class="box">ارزش سرمایه‌گذاری: <b>${fa(worth)}</b><br><span class="${gain<0?'bad':''}">${gain<0?'زیان':'سود'}: ${fa(Math.abs(gain))}</span></div>`;
+ let h='';
+ if(tab==='home'){
+  const by={},port={};exp.filter(([,v])=>ym(v.date)===m).forEach(([,v])=>by[v.cat]=(by[v.cat]||0)+v.amount);
+  inv.forEach(([,v])=>port[v.cat]=(port[v.cat]||0)+value(v));
+  h=pie('خرج این ماه',by,'هنوز خرجی ثبت نشده. از بخش «خرج» شروع کنید.')+pie('سبد سرمایه',port,'هنوز سرمایه‌ای ثبت نشده است.')+gbox+ibox;
+ }else if(tab==='debt'){h=debtView();
+ }else{
+  if(tab==='sav')h=gbox+'<form id="gf"><input name="goal" inputmode="numeric" placeholder="مبلغ هدف پس‌انداز" required><button>ثبت هدف</button></form>';
+  if(tab==='inv')h=ibox+priceBox();
+  h+=`<form id="add"><input name="amount" inputmode="numeric" placeholder="مبلغ (تومان)" required><select name="cat">${cats[tab].map(c=>`<option ${tab==='inv'&&c===draft?'selected':''}>${c}</option>`).join('')}</select>${tab==='inv'?`<input name="price" inputmode="numeric" placeholder="قیمت هر گرم / دلار / بیت‌کوین هنگام خرید" value="${px(draft)||''}" required>`:''}<input name="title" placeholder="توضیح (اختیاری)" maxlength="80"><input name="date" type="date" value="${today()}" required><button class="go">ثبت ${tabs[tab]}</button></form>`;
+  h+=list(tab).map(([id,v])=>`<div class="box"><div class="row"><span>${esc(v.cat)} ${esc(v.title)}<br><small>${day(v.date)}</small></span><b>${fa(v.amount)}</b><button data-del="${esc(id)}">حذف</button></div>${tab!=='inv'?'':v.qty?(()=>{const d=value(v)-v.amount;return `<div>${qty(v)}</div><div class="row"><small>ارزش فعلی: ${fa(value(v))}</small><b class="${d<0?'bad':'good'}">${d<0?'▼':'▲'} ${fa(Math.abs(d))} (${(Math.abs(d)/v.amount*100).toLocaleString('fa-IR',{maximumFractionDigits:1})}٪)</b></div>`})():`<label class="row"><small>ارزش فعلی (تومان)</small><input data-now="${esc(id)}" inputmode="numeric" value="${Number(v.now??v.amount)}"></label>`}</div>`).join('')||'<p class="mute">هنوز موردی ثبت نشده است.</p>';
+ }
+ $('#view').innerHTML=extras(h);
+ decorate();
+ $('#view').querySelectorAll(MONEY).forEach(fmt);
+ if(tab!==lastTab){lastTab=tab;const w=$('#view');w.classList.add('in');clearTimeout(inTimer);inTimer=setTimeout(()=>w.classList.remove('in'),1300)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pay)pay(b);
+ if(b.id==='theme')toggleTheme(b);
+ if(b.id==='fetch')getPrices(b);
+ if(b.dataset.tab){tab=b.dataset.tab;render()}
+ if(b.dataset.del){if(b.dataset.sure)save(b.dataset.del,null);else{b.dataset.sure=1;b.textContent='مطمئنید؟';b.classList.add('bad')}}
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();if(!ready)return;
+ if(e.target.id==='lf')return;
+ const f=e.target,d=Object.fromEntries(new FormData(f));
+ if(f.id==='pf'){const p={type:'prices',at:day(today())};for(const k in d)p[k]=num(d[k])||0;await save('prices',p);return}
+ if(f.id==='df'){const a=num(d.amount),n=d.cat==='قسط'?Math.floor(num(d.n)):1;
+  if(!(a>0&&n>=1&&n<=600)){$('#note').textContent='مبلغ و تعداد اقساط را درست وارد کنید.';return}
+  const b=f.querySelector('button');b.disabled=true;
+  if(!await save('d'+Date.now(),{type:'debt',cat:d.cat,title:d.title,amount:a,n,paid:0,date:d.date}))b.disabled=false;return}
+ if(f.id==='bf'){const a=num(d.budget);if(a>0){document.activeElement.blur();await save('budget',{type:'budget',amount:a,date:today()})}return}
+ const amount=num(f.id==='gf'?d.goal:d.amount);
+ if(!(amount>0)){$('#note').textContent='مبلغ را به صورت عدد بزرگ‌تر از صفر وارد کنید.';return}
+ const price=tab==='inv'&&f.id==='add'?num(d.price):0;
+ if(tab==='inv'&&f.id==='add'&&!(price>0)){$('#note').textContent='قیمت هنگام خرید را وارد کنید.';return}
+ const btn=f.querySelector('button');btn.disabled=true;
+ const ok=f.id==='gf'?await save('goal',{type:'goal',amount,date:today()}):await save(editing||'r'+Date.now()+Math.random().toString(36).slice(2,6),{type:tab,amount,cat:d.cat,title:d.title,date:d.date,...(price?{qty:amount/price}:{})});
+ if(!ok)btn.disabled=false;
+});
+async function getPrices(b){
+ b.disabled=true;b.textContent='در حال جستجو…';
+ try{
+  const r=await ai.json('Search the web for the latest Iranian free-market prices in TOMAN (if a source quotes rial, divide by 10): one gram of 18k gold, one gram of silver, one US dollar, one bitcoin. Reply only with JSON {"gold":number,"silver":number,"usd":number,"btc":number,"sources":[url]}. Use 0 for any price you cannot find; never guess.',{webSearch:true,cache:false});
+  const p={type:'prices',at:new Date().toLocaleString('fa-IR')};
+  for(const k of ['gold','silver','usd','btc'])p[k]=Number(r[k])>0?Number(r[k]):(items.prices?.[k]||0);
+  sources=(r.sources||[]).filter(u=>String(u).startsWith('https://')).slice(0,3);
+  await save('prices',p);$('#note').textContent='قیمت‌ها دریافت شد؛ پیش از تکیه بر آن‌ها با یک منبع بازار مقایسه کنید.';
+ }catch(x){b.disabled=false;b.textContent='دریافت قیمت روز از وب';$('#note').textContent='دریافت قیمت ممکن نشد. قیمت را دستی وارد کنید.'}
+}
+document.addEventListener('change',e=>{
+ if(e.target.name==='cat'&&tab==='inv'){draft=e.target.value;e.target.form.price.value=px(draft)||'';fmt(e.target.form.price)}
+ const id=e.target.dataset.now;if(!id)return;
+ const n=num(e.target.value);if(n>=0&&e.target.value.trim())save(id,{...items[id],now:n});
+});
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+(async()=>{
+ window.claude?.use('sample').then(async x=>{if(x&&(await x.limits()).webSearch){ai=x;render()}}).catch(()=>{});
+ try{
+  const db=await window.claude?.use('db'),user=await window.claude?.use('user');
+  const uid=await user?.id();
+  if(!db||!uid)return local();
+  const c=db.collection('data/users/'+uid);
+  c.onSnapshot(s=>{col=c;items=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready=true;$('#note').textContent='حساب شخصی شما: دانشجویان دیگر اطلاعاتتان را نمی‌بینند.';
+   if(!document.activeElement.closest('#view'))render()},()=>local());
+ }catch(e){local()}
+})();
+</script>
+</body>
+</html>
